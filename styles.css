@@ -77,12 +77,90 @@ blockquote {
   top: 0;
   left: 0;
   width: 100%;
+  color: var(--white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.site-header-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 22px clamp(24px, 4vw, 72px);
-  color: var(--white);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.header-ticker {
+  overflow: hidden;
+  padding: 10px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(11, 17, 21, 0.28);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 clamp(24px, 4vw, 72px),
+    #000 calc(100% - clamp(24px, 4vw, 72px)),
+    transparent
+  );
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 48s linear infinite;
+}
+
+.header-ticker:hover .ticker-track,
+.header-ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+  padding: 0 clamp(14px, 2vw, 28px);
+  margin: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0.72;
+}
+
+.ticker-group li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ticker-group li::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-left: clamp(28px, 4vw, 56px);
+  border-radius: 50%;
+  background: var(--signal);
+  opacity: 0.7;
+}
+
+.ticker-years {
+  color: var(--signal);
+  opacity: 0.95;
+}
+
+.ticker-group em {
+  font-style: normal;
+  opacity: 0.62;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
 .brand {
@@ -761,8 +839,17 @@ blockquote {
 }
 
 @media (max-width: 640px) {
-  .site-header {
+  .site-header-bar {
     padding: 16px 18px;
+  }
+
+  .header-ticker {
+    padding: 8px 0;
+    mask-image: linear-gradient(to right, transparent, #000 18px, #000 calc(100% - 18px), transparent);
+  }
+
+  .ticker-track {
+    animation-duration: 34s;
   }
 
   .brand-name,
